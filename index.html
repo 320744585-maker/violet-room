@@ -29,8 +29,14 @@ function cut(s){if(!L||grow)return;let p=[];for(let i=s;i<=L;i+=.006)p.push(poin
 
 function xy(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)*1536/r.width,(e.clientY-r.top)*778/r.height]}
 function snip([a,b],touch=false){
-let best=touch?Math.min(44,18*1536/c.getBoundingClientRect().width):19,s=-1
-for(let i=0;i<=Math.ceil(L*700);i++){let u=Math.min(i/700,L),[px,py]=point(u),d=Math.hypot(px-a,py-b);if(d<best){best=d;s=u}}
+const scale=1536/c.getBoundingClientRect().width
+let best=touch?Math.min(54,Math.max(36,24*scale)):Math.min(38,Math.max(29,20*scale)),s=-1
+function hit(u,px,py){let d=Math.hypot(px-a,py-b);if(d<best){best=d;s=u}}
+for(let i=0;i<=Math.ceil(L*1100);i++){let u=Math.min(i/1100,L);hit(u,...point(u))}
+if(best>10)for(let j=20;j*.006<L;j+=31){
+let u=j*.006,[px,py]=point(u),side=j%2?1:-1
+for(let k=1;k<=3;k++)hit(u,px+side*k*7,py-k*7)
+}
 if(s>=0)cut(Math.min(s,Math.max(0,L-.014)))
 }
 c.onpointermove=e=>pointer=xy(e)
